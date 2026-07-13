@@ -22,8 +22,16 @@ from utils.ocr import ocr_pdf_to_text, ocr_pdf_to_searchable_pdf, ocr_image_to_t
 from utils.search import search_text_in_pdf
 from utils.metadata import read_pdf_metadata, write_pdf_metadata
 
+import mimetypes
+mimetypes.init()
+mimetypes.add_type('text/css', '.css')
+mimetypes.add_type('application/javascript', '.js')
+
+from werkzeug.middleware.proxy_fix import ProxyFix
+
 app = Flask(__name__)
 app.config.from_object(Config)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 
 # Ensure directories exist
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
