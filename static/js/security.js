@@ -1,5 +1,5 @@
 /**
- * Premium PDF Toolkit - Security Script
+ * OnlyPDF - Security Script
  */
 
 let uploadedPdfFiles = [];

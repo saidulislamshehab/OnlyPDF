@@ -1,5 +1,5 @@
 /**
- * Premium PDF Toolkit - OCR Script
+ * OnlyPDF - OCR Script
  */
 
 let uploadedOcrFiles = [];

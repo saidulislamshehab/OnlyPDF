@@ -12,7 +12,7 @@ WORKDIR /app
 # Install system dependencies (Tesseract OCR, Poppler, and essential libs)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
-    libgl1-mesa-glx \
+    libgl1 \
     libglib2.0-0 \
     poppler-utils \
     tesseract-ocr \
@@ -20,7 +20,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr-spa \
     tesseract-ocr-deu \
     tesseract-ocr-fra \
-    tesseract-ocr-chi \
+    tesseract-ocr-chi-sim \
+    tesseract-ocr-chi-tra \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

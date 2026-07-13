@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Split PDF Frontend
+ * OnlyPDF - Split PDF Frontend
  */
 
 let uploadedFile = null; // Object: { saved_name, original_name, size, page_count }

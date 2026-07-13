@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Core Javascript
+ * OnlyPDF - Core Javascript
  * Global functionality: theme control, responsive navigation, notifications, 
  * and upload utils.
  */

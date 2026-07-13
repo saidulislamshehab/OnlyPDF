@@ -1,23 +1,28 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - PDF Toolkit{% endblock %}
+{% block title %}OnlyPDF - Dashboard{% endblock %}
 
-{% block header_title %}Dashboard{% endblock %}
+{% block header_title %}Welcome to OnlyPDF{% endblock %}
 
 {% block content %}
 <div class="hero-section">
     <div class="animated-bg"></div>
     <div class="hero-banner">
         <div class="hero-badge">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> All-In-One PDF Suite
+            <i class="fa-solid fa-wand-magic-sparkles"></i> OnlyPDF
         </div>
-        <h1 class="hero-title">Simplify Your PDF Workflows</h1>
-        <p class="hero-subtitle">Fast, secure, and fully local PDF manipulation tools designed for professionals. No file size limits, no server uploads needed.</p>
+        <h1 class="hero-title" style="font-size: 3rem; font-weight: 800; margin-bottom: 8px; font-family: var(--font-heading);">OnlyPDF</h1>
+        <h2 class="hero-subtitle" style="font-size: 1.4rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary); border: none; padding: 0;">Everything You Need for PDFs, All in One Place.</h2>
+        <p class="hero-desc" style="color: var(--text-secondary); max-width: 600px; line-height: 1.6; margin-bottom: 24px; font-size: 0.95rem;">Merge, split, compress, convert, edit, organize, protect, and manage your PDF documents with a fast, elegant, and professional toolkit.</p>
+        <div style="display: flex; gap: 12px;">
+            <button class="btn btn-primary" onclick="document.querySelector('.file-manager').scrollIntoView({behavior: 'smooth'})">Get Started</button>
+            <button class="btn btn-secondary" onclick="document.querySelector('.dashboard-grid').scrollIntoView({behavior: 'smooth'})">Explore Tools</button>
+        </div>
     </div>
 </div>
 
-<div class="section-header" style="margin-top: 32px;">
-    <h2 class="section-title">PDF Toolkit Operations</h2>
+<div class="section-header" style="margin-top: 32px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start;">
+    <h2 class="section-title">Your complete workspace for PDF management.</h2>
 </div>
 
 <div class="dashboard-grid">
@@ -207,8 +212,8 @@
     <!-- Empty State -->
     <div class="empty-state" id="fmEmptyState" style="display: none; padding: 40px 0;">
         <i class="fa-solid fa-folder-open" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 8px;"></i>
-        <p style="color: var(--text-secondary); font-weight: 600;">No files found</p>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Upload files in any of the operations above to manage them here.</p>
+        <p style="color: var(--text-secondary); font-weight: 600;">No documents yet.</p>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Upload your first PDF and let OnlyPDF handle the rest.</p>
     </div>
 </div>
 

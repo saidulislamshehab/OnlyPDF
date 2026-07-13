@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Advanced PDF Previewer Frontend
+ * OnlyPDF - Advanced PDF Previewer Frontend
  */
 
 let uploadedFile = null;

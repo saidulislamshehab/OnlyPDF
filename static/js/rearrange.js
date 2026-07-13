@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Rearrange Pages Frontend
+ * OnlyPDF - Rearrange Pages Frontend
  */
 
 let uploadedFile = null;

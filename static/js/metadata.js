@@ -1,5 +1,5 @@
 /**
- * Premium PDF Toolkit - Metadata Script
+ * OnlyPDF - Metadata Script
  */
 
 let uploadedPdfFiles = [];

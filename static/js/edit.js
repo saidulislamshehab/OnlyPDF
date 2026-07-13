@@ -1,5 +1,5 @@
 /**
- * Premium PDF Toolkit - PDF Editor Script
+ * OnlyPDF - PDF Editor Script
  */
 
 let editFilename = '';
@@ -112,7 +112,7 @@ function onFileSelected() {
         return;
     }
     
-    showToast("Loading document in editor...", "info");
+    showToast("OnlyPDF: Loading your workspace...", "info");
     
     fetch(`/api/preview/${editFilename}`)
         .then(res => res.json())

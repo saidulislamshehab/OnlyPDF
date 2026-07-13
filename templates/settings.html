@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 
-{% block title %}Settings - PDF Toolkit{% endblock %}
+{% block title %}OnlyPDF Settings{% endblock %}
 
-{% block header_title %}Settings{% endblock %}
+{% block header_title %}OnlyPDF Settings{% endblock %}
 
 {% block content %}
 <div class="card" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
     <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
         <h2 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">Application Settings</h2>
-        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 4px;">Customize your PDF Toolkit preferences and themes.</p>
+        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 4px;">Customize your OnlyPDF preferences and themes.</p>
     </div>
 
     <!-- Theme & Appearance -->
@@ -95,6 +95,20 @@
             <button class="btn btn-secondary action-danger" onclick="clearLocalCache()" style="padding: 10px 20px;">
                 <i class="fa-solid fa-trash-can"></i> Clear Local Cache
             </button>
+        </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 0;">
+
+    <!-- About OnlyPDF -->
+    <div class="settings-section">
+        <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-circle-info" style="color: var(--accent-color)"></i> About
+        </h3>
+        <div style="background: var(--input-bg); padding: 16px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem;">
+            <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Application:</span><span style="font-weight: 600; color: var(--text-primary);">OnlyPDF</span></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Version:</span><span style="font-weight: 600; color: var(--text-primary);">v1.0</span></div>
+            <div style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 4px; line-height: 1.4;">OnlyPDF is a modern PDF toolkit built for speed, simplicity, and productivity. It provides powerful tools for editing, converting, organizing, and securing PDF documents in a clean and intuitive interface.</div>
         </div>
     </div>
 

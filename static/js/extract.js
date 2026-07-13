@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Extract Pages Frontend
+ * OnlyPDF - Extract Pages Frontend
  */
 
 let uploadedFile = null;

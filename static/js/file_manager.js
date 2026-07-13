@@ -1,5 +1,5 @@
 /**
- * Premium PDF Toolkit - File Manager Script
+ * OnlyPDF - File Manager Script
  */
 
 let fmFiles = []; // Array of files fetched from server

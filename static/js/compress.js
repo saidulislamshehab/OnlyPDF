@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Compress PDF Frontend
+ * OnlyPDF - Compress PDF Frontend
  */
 
 let uploadedFile = null;

@@ -523,7 +523,7 @@ def download_file(filename):
         abort(404)
     return send_from_directory(app.config['TEMP_FOLDER'], filename, as_attachment=True)
 
-# --- Premium Toolkit API Endpoints ---
+# --- OnlyPDF API Endpoints ---
 
 @app.route('/api/ocr/status')
 def api_ocr_status():
@@ -976,6 +976,10 @@ def api_search_text():
         return jsonify({"results": results})
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))

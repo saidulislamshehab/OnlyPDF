@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Images to PDF Frontend
+ * OnlyPDF - Images to PDF Frontend
  */
 
 let uploadedImages = []; // Array of { saved_name, original_name, size }

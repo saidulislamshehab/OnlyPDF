@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Delete Pages Frontend
+ * OnlyPDF - Delete Pages Frontend
  */
 
 let uploadedFile = null;

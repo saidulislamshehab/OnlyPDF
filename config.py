@@ -1,7 +1,7 @@
 import os
 
 class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-key-pdf-toolkit-129384712934')
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-key-onlypdf-129384712934')
     
     # Workspace directories
     BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -17,7 +17,7 @@ class Config:
         'image': {'png', 'jpg', 'jpeg', 'webp', 'bmp', 'tiff'}
     }
 
-    # Default Preferences for Premium Toolkit
+    # Default Preferences for OnlyPDF
     DEFAULT_DPI = 150
     DEFAULT_PAGE_SIZE = 'A4'  # A4, Letter, Legal
     DEFAULT_COMPRESSION = 'medium'  # low, medium, high

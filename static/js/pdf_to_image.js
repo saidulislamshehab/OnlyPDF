@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - PDF to Images Frontend
+ * OnlyPDF - PDF to Images Frontend
  */
 
 let uploadedFile = null;

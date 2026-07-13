@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Merge PDF Frontend
+ * OnlyPDF - Merge PDF Frontend
  */
 
 let uploadedFiles = []; // Array of saved file info objects: { saved_name, original_name, size }
@@ -206,7 +206,7 @@ function processMerge() {
             
             // Register download in activity logger
             registerActivity(`merged_${new Date().getTime().toString().substr(-4)}.pdf`, 'Merge PDF', data.download_url);
-            showToast("PDFs merged successfully!", "success");
+            showToast("PDF merged successfully. Processed with OnlyPDF. Download is ready.", "success");
         }
     })
     .catch(err => {

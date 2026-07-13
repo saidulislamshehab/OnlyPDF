@@ -1,5 +1,5 @@
 /**
- * Premium PDF Toolkit - Settings Script
+ * OnlyPDF - Settings Script
  */
 
 document.addEventListener('DOMContentLoaded', () => {

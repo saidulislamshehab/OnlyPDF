@@ -1,5 +1,5 @@
 /**
- * PDF Toolkit - Rotate PDF Frontend
+ * OnlyPDF - Rotate PDF Frontend
  */
 
 let uploadedFile = null;

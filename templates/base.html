@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}PDF Toolkit - Premium PDF Utilities{% endblock %}</title>
+    <title>{% block title %}OnlyPDF - Everything You Need for PDFs, All in One Place.{% endblock %}</title>
+    <meta name="description" content="OnlyPDF is a modern, fast, and professional PDF toolkit that allows users to edit, convert, organize, compress, merge, split, secure, and manage PDF documents through a beautiful and intuitive interface.">
+    <meta property="og:title" content="OnlyPDF - Everything You Need for PDFs, All in One Place.">
+    <meta property="og:description" content="Merge, split, compress, convert, edit, organize, protect, and manage your PDF documents with a fast, elegant, and professional toolkit.">
+    <meta property="og:type" content="website">
     
     <!-- Google Fonts: Outfit & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +43,7 @@
             <div class="sidebar-header">
                 <a href="/" class="brand-logo">
                     <i class="fa-solid fa-file-pdf logo-icon" style="color: var(--accent-color);"></i>
-                    <span>PDF Toolkit</span>
+                    <span>OnlyPDF</span>
                 </a>
                 <button class="mobile-close-btn" id="mobileCloseBtn">
                     <i class="fa-solid fa-xmark"></i>
@@ -160,6 +164,37 @@
             <div class="page-content-wrapper">
                 {% block content %}{% endblock %}
             </div>
+            
+            <!-- Footer -->
+            <footer class="app-footer" style="border-top: 1px solid var(--border-color); padding: 32px 40px; margin-top: 40px; background: var(--bg-card); display: flex; flex-direction: column; gap: 24px; border-radius: var(--border-radius-lg); margin-bottom: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px;">
+                    <div>
+                        <div style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                            <i class="fa-solid fa-file-pdf" style="color: var(--accent-color);"></i>
+                            OnlyPDF
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; max-width: 320px; line-height: 1.5; margin: 0;">Everything You Need for PDFs, All in One Place.</p>
+                    </div>
+                    <div style="display: flex; gap: 40px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <span style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.05em;">Navigation</span>
+                            <a href="/" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent-color)'" onmouseout="this.style.color='var(--text-secondary)'">Home</a>
+                            <a href="/" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent-color)'" onmouseout="this.style.color='var(--text-secondary)'">Tools</a>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <span style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.05em;">Info</span>
+                            <a href="/" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent-color)'" onmouseout="this.style.color='var(--text-secondary)'">Features</a>
+                            <a href="/settings" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent-color)'" onmouseout="this.style.color='var(--text-secondary)'">Settings</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="border-top: 1px solid var(--border-color); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--text-muted);">
+                    <span>&copy; 2026 OnlyPDF. All rights reserved.</span>
+                    <span style="display: flex; gap: 16px;">
+                        <a href="/settings" style="color: var(--text-muted); text-decoration: none;">Staging v1.0</a>
+                    </span>
+                </div>
+            </footer>
         </main>
     </div>
     
