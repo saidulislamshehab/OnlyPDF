@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Compress PDF - PDF Toolkit{% endblock %}
+
+{% block header_title %}Compress PDF{% endblock %}
+
+{% block content %}
+<div class="uploader-wrapper">
+    <div class="dropzone" id="dropzone">
+        <div class="dropzone-content">
+            <i class="fa-solid fa-file-contract upload-animated-icon"></i>
+            <h3 class="dropzone-title">Drag & drop your PDF file here</h3>
+            <p class="dropzone-subtitle">or click to browse from your device (PDF file only)</p>
+            <input type="file" class="file-input" id="fileInput" accept=".pdf">
+        </div>
+    </div>
+    
+    <div class="upload-queue" id="uploadQueue" style="display: none;">
+        <!-- Upload item details -->
+    </div>
+</div>
+
+<div class="options-wrapper" id="compressOptions" style="display: none;">
+    <div class="options-title">Select Compression Level</div>
+    
+    <div class="form-group" style="margin-bottom: 24px;">
+        <div class="radio-card-group">
+            <!-- Mode 1: Low Compression -->
+            <label class="radio-card" id="lblLow">
+                <input type="radio" name="compressLevel" value="low">
+                <div class="radio-card-content">
+                    <span class="radio-card-title">Low Compression</span>
+                    <span class="radio-card-desc">Lossless metadata cleanup. Max visual quality. Minimal size reduction.</span>
+                </div>
+            </label>
+            
+            <!-- Mode 2: Medium Compression -->
+            <label class="radio-card selected" id="lblMedium">
+                <input type="radio" name="compressLevel" value="medium" checked>
+                <div class="radio-card-content">
+                    <span class="radio-card-title">Medium Compression (Recommended)</span>
+                    <span class="radio-card-desc">Downsample images to 150 DPI. Perfect balance of speed, size, and quality.</span>
+                </div>
+            </label>
+
+            <!-- Mode 3: High Compression -->
+            <label class="radio-card" id="lblHigh">
+                <input type="radio" name="compressLevel" value="high">
+                <div class="radio-card-content">
+                    <span class="radio-card-title">High Compression</span>
+                    <span class="radio-card-desc">Downsample images to 72 DPI. Max size reduction. Slight quality trade-offs.</span>
+                </div>
+            </label>
+        </div>
+    </div>
+    
+    <div class="actions-row">
+        <button class="btn btn-secondary" onclick="resetPage()">Reset</button>
+        <button class="btn btn-primary" id="compressBtn">
+            <i class="fa-solid fa-file-contract"></i> Compress PDF
+        </button>
+    </div>
+</div>
+
+<!-- Results Area -->
+<div class="results-wrapper" id="resultsArea" style="display: none;">
+    <div class="success-badge" id="successBadge">
+        <i class="fa-solid fa-circle-down"></i>
+    </div>
+    <h2>PDF Compressed Successfully!</h2>
+    <p class="results-desc" id="resultsDesc"></p>
+    
+    <div class="results-stats">
+        <div class="stat-item">
+            <span class="stat-val" id="statOrigSize">-</span>
+            <span class="stat-lbl">Original Size</span>
+        </div>
+        
+        <div class="stat-item" style="border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); padding: 0 32px;">
+            <span class="stat-val" id="statCompSize" style="color: var(--success);">-</span>
+            <span class="stat-lbl">Compressed Size</span>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-val" id="statSavings" style="color: var(--success);">-</span>
+            <span class="stat-lbl">Size Saved</span>
+        </div>
+    </div>
+    
+    <div class="actions-row">
+        <a href="#" class="btn btn-primary" id="downloadBtn">
+            <i class="fa-solid fa-download"></i> Download Compressed PDF
+        </a>
+        <button class="btn btn-secondary" onclick="resetPage()">Compress Another</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/compress.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}OCR Scanner - PDF Toolkit{% endblock %}
+
+{% block header_title %}OCR Scanner{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+    <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+        <h2 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">OCR Text Recognition</h2>
+        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 4px;">Convert scanned PDF documents or image files into fully searchable PDFs or extract raw editable text.</p>
+    </div>
+
+    <!-- Tesseract Missing Warning Banner -->
+    <div id="ocrStatusBanner" style="display: none; background: var(--warning-light); border: 1px solid var(--warning); border-radius: var(--border-radius-md); padding: 16px; font-size: 0.875rem; color: var(--text-primary);">
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.5rem; color: var(--warning); margin-top: 2px;"></i>
+            <div>
+                <h4 style="font-weight: 700; color: var(--text-primary);">Tesseract-OCR Not Found!</h4>
+                <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 4px; line-height: 1.4;">
+                    To use OCR scanning, the system-level binary **Tesseract-OCR** must be installed and added to your system's PATH. 
+                    OCR features are currently disabled.
+                </p>
+                <div style="margin-top: 8px;">
+                    <a href="https://github.com/UB-Mannheim/tesseract/wiki" target="_blank" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-download"></i> Install Tesseract (Windows)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Target File Selector -->
+    <div class="form-section">
+        <label class="form-label" for="ocrFileSelect">Select PDF or Image File</label>
+        <div style="display: flex; gap: 12px; align-items: center; width: 100%;">
+            <select class="form-control" id="ocrFileSelect" style="flex: 1;" onchange="onFileSelected()">
+                <option value="">-- Choose an uploaded file --</option>
+            </select>
+            <span style="color: var(--text-muted); font-size: 0.875rem;">or</span>
+            <button class="btn btn-secondary" onclick="document.getElementById('ocrUploadInput').click()">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload New
+            </button>
+            <input type="file" id="ocrUploadInput" accept=".pdf,image/*" style="display: none;" onchange="handleNewUpload(this)">
+        </div>
+    </div>
+
+    <!-- OCR Workspace Panel -->
+    <div id="ocrWorkspace" style="display: none; flex-direction: column; gap: 20px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <!-- Options Column -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                    <i class="fa-solid fa-gears" style="color: var(--accent-color);"></i> OCR Settings
+                </h3>
+                
+                <div>
+                    <label class="form-label">OCR Scan Mode</label>
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--text-secondary); cursor: pointer;">
+                            <input type="radio" name="ocrMode" value="searchable" checked> Create Searchable PDF (Preserves original pages with text overlay)
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--text-secondary); cursor: pointer;">
+                            <input type="radio" name="ocrMode" value="text"> Extract Text Layer Only (Outputs a text file)
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label" for="ocrLanguage">Recognition Language</label>
+                    <select class="form-control" id="ocrLanguage">
+                        <option value="eng">English (eng)</option>
+                        <option value="spa">Spanish (spa)</option>
+                        <option value="fra">French (fra)</option>
+                        <option value="deu">German (deu)</option>
+                        <option value="chi_sim">Simplified Chinese (chi_sim)</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" id="runOcrBtn" onclick="runOcr()" style="width: 100%; padding: 12px 20px;">
+                    <i class="fa-solid fa-expand"></i> Run OCR Recognition
+                </button>
+            </div>
+
+            <!-- Preview/File info Column -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                    <i class="fa-solid fa-file-invoice" style="color: var(--accent-color);"></i> Selection Details
+                </h3>
+                <div style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem;">
+                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Name:</span><span id="ocrSelName" style="font-weight: 600; word-break: break-all;">-</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Type:</span><span id="ocrSelType">-</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Size:</span><span id="ocrSelSize">-</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Page Count:</span><span id="ocrSelPages">-</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Extract Text Results Output box -->
+        <div id="ocrOutputBox" style="display: none; flex-direction: column; gap: 8px; margin-top: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label class="form-label" style="margin: 0;">Recognized Extracted Text</label>
+                <button class="btn btn-secondary" onclick="copyOcrText()" style="padding: 6px 12px; font-size: 0.75rem;">
+                    <i class="fa-solid fa-copy"></i> Copy Text
+                </button>
+            </div>
+            <textarea class="form-control" id="ocrOutputText" rows="10" readonly style="font-family: monospace; font-size: 0.8rem; background: var(--input-bg); white-space: pre-wrap;"></textarea>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="ocrEmptyState" style="padding: 40px 0;">
+        <i class="fa-solid fa-magnifying-glass" style="font-size: 3.5rem; color: var(--text-muted); margin-bottom: 12px;"></i>
+        <p style="color: var(--text-secondary); font-weight: 600;">No file selected</p>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Choose an uploaded PDF or image file above to run OCR.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/ocr.js') }}"></script>
+{% endblock %}

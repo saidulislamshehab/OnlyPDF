@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Images to PDF - PDF Toolkit{% endblock %}
+
+{% block header_title %}Images to PDF{% endblock %}
+
+{% block content %}
+<div class="uploader-wrapper">
+    <div class="dropzone" id="dropzone">
+        <div class="dropzone-content">
+            <i class="fa-solid fa-images upload-animated-icon"></i>
+            <h3 class="dropzone-title">Drag & drop your images here</h3>
+            <p class="dropzone-subtitle">or click to browse (PNG, JPEG, WEBP, BMP, TIFF, multiple supported)</p>
+            <input type="file" class="file-input" id="fileInput" accept="image/png, image/jpeg, image/webp, image/bmp, image/tiff" multiple>
+        </div>
+    </div>
+    
+    <!-- Sortable list of images -->
+    <div class="upload-queue" id="uploadQueue" style="display: none;">
+        <!-- Uploaded image thumbnails go here -->
+    </div>
+</div>
+
+<div class="options-wrapper" id="convertOptions" style="display: none;">
+    <div class="options-title">Page Layout Options</div>
+    
+    <div class="options-grid" style="margin-bottom: 24px;">
+        <div class="form-group">
+            <label class="form-label" for="pageSize">Page Size</label>
+            <select class="form-select" id="pageSize">
+                <option value="A4">A4 (595 x 842 pt)</option>
+                <option value="Letter">Letter (612 x 792 pt)</option>
+                <option value="Legal">Legal (612 x 1008 pt)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="orientation">Orientation</label>
+            <select class="form-select" id="orientation">
+                <option value="Portrait">Portrait</option>
+                <option value="Landscape">Landscape</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="marginSize">Page Margins</label>
+            <select class="form-select" id="marginSize">
+                <option value="0">None (0pt)</option>
+                <option value="18">Narrow (18pt)</option>
+                <option value="36" selected>Normal (36pt)</option>
+                <option value="54">Wide (54pt)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="actions-row">
+        <button class="btn btn-secondary" onclick="resetPage()">Reset</button>
+        <button class="btn btn-primary" id="convertBtn">
+            <i class="fa-solid fa-file-pdf"></i> Convert Images to PDF
+        </button>
+    </div>
+</div>
+
+<!-- Results Area -->
+<div class="results-wrapper" id="resultsArea" style="display: none;">
+    <div class="success-badge">
+        <i class="fa-solid fa-check"></i>
+    </div>
+    <h2>Images Converted Successfully!</h2>
+    <p class="results-desc" id="resultsDesc"></p>
+    
+    <div class="results-stats">
+        <div class="stat-item">
+            <span class="stat-val" id="statImagesConverted">-</span>
+            <span class="stat-lbl">Images Included</span>
+        </div>
+    </div>
+
+    <div class="actions-row">
+        <a href="#" class="btn btn-primary" id="downloadBtn">
+            <i class="fa-solid fa-download"></i> Download Generated PDF
+        </a>
+        <button class="btn btn-secondary" onclick="resetPage()">Convert More</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/image_to_pdf.js') }}"></script>
+{% endblock %}

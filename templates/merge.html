@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Merge PDF - PDF Toolkit{% endblock %}
+
+{% block header_title %}Merge PDF{% endblock %}
+
+{% block content %}
+<div class="uploader-wrapper">
+    <div class="dropzone" id="dropzone">
+        <div class="dropzone-content">
+            <i class="fa-solid fa-cloud-arrow-up upload-animated-icon"></i>
+            <h3 class="dropzone-title">Drag & drop your PDF files here</h3>
+            <p class="dropzone-subtitle">or click to browse from your device (PDF files only, multiple files supported)</p>
+            <input type="file" class="file-input" id="fileInput" accept=".pdf" multiple>
+        </div>
+    </div>
+    
+    <div class="upload-queue" id="uploadQueue" style="display: none;">
+        <!-- Upload list items go here -->
+    </div>
+</div>
+
+<div class="options-wrapper" id="mergeOptions" style="display: none;">
+    <div class="options-title">Merge Options</div>
+    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+        <i class="fa-solid fa-info-circle"></i> Drag and drop the list items below to change their merging order. The files will be combined starting from the top file to the bottom file.
+    </p>
+    
+    <div class="actions-row">
+        <button class="btn btn-secondary" onclick="resetPage()">Reset</button>
+        <button class="btn btn-primary" id="mergeBtn">
+            <i class="fa-solid fa-object-group"></i> Merge PDFs
+        </button>
+    </div>
+</div>
+
+<!-- Results Area -->
+<div class="results-wrapper" id="resultsArea" style="display: none;">
+    <div class="success-badge">
+        <i class="fa-solid fa-check"></i>
+    </div>
+    <h2>PDFs Merged Successfully!</h2>
+    <p class="results-desc" id="resultsDesc"></p>
+    <div class="results-stats">
+        <div class="stat-item">
+            <span class="stat-val" id="statFilesMerged">-</span>
+            <span class="stat-lbl">Files Combined</span>
+        </div>
+    </div>
+    <div class="actions-row">
+        <a href="#" class="btn btn-primary" id="downloadBtn">
+            <i class="fa-solid fa-download"></i> Download Merged PDF
+        </a>
+        <button class="btn btn-secondary" onclick="resetPage()">Merge More</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/merge.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - PDF Toolkit{% endblock %}
+
+{% block header_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="animated-bg"></div>
+    <div class="hero-banner">
+        <div class="hero-badge">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> All-In-One PDF Suite
+        </div>
+        <h1 class="hero-title">Simplify Your PDF Workflows</h1>
+        <p class="hero-subtitle">Fast, secure, and fully local PDF manipulation tools designed for professionals. No file size limits, no server uploads needed.</p>
+    </div>
+</div>
+
+<div class="section-header" style="margin-top: 32px;">
+    <h2 class="section-title">PDF Toolkit Operations</h2>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Edit Card -->
+    <div class="tool-card" onclick="location.href='/edit'">
+        <div class="card-icon-wrapper" style="background: var(--accent-light); color: var(--accent-color);">
+            <i class="fa-solid fa-pen-nib"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">Edit PDF</h3>
+            <p class="card-desc">Add text, annotations, watermarks, sticky notes, and signatures to pages.</p>
+        </div>
+        <div class="card-action">
+            Open Editor <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+
+    <!-- Merge Card -->
+    <div class="tool-card" onclick="location.href='/merge'">
+        <div class="card-icon-wrapper">
+            <i class="fa-solid fa-object-group"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">Merge PDF</h3>
+            <p class="card-desc">Combine multiple PDF documents or page ranges into a single file.</p>
+        </div>
+        <div class="card-action">
+            Start Merging <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+    
+    <!-- Split Card -->
+    <div class="tool-card" onclick="location.href='/split'">
+        <div class="card-icon-wrapper">
+            <i class="fa-solid fa-scissors"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">Split PDF</h3>
+            <p class="card-desc">Extract ranges, split every page, or divide by bookmark outlines.</p>
+        </div>
+        <div class="card-action">
+            Start Splitting <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+
+    <!-- Compress Card -->
+    <div class="tool-card" onclick="location.href='/compress'">
+        <div class="card-icon-wrapper">
+            <i class="fa-solid fa-file-contract"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">Compress PDF</h3>
+            <p class="card-desc">Reduce file size using customizable image compression levels.</p>
+        </div>
+        <div class="card-action">
+            Compress File <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+
+    <!-- Rotate Card -->
+    <div class="tool-card" onclick="location.href='/rotate'">
+        <div class="card-icon-wrapper">
+            <i class="fa-solid fa-rotate"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">Rotate PDF</h3>
+            <p class="card-desc">Rotate specific pages or entire documents clockwise visually.</p>
+        </div>
+        <div class="card-action">
+            Rotate Pages <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+
+    <!-- Delete Pages Card -->
+    <div class="tool-card" onclick="location.href='/delete'">
+        <div class="card-icon-wrapper">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">Delete Pages</h3>
+            <p class="card-desc">Remove blank, duplicate, or specific pages from a PDF document.</p>
+        </div>
+        <div class="card-action">
+            Remove Pages <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+
+    <!-- Extract Pages Card -->
+    <div class="tool-card" onclick="location.href='/extract'">
+        <div class="card-icon-wrapper">
+            <i class="fa-solid fa-file-export"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">Extract Pages</h3>
+            <p class="card-desc">Pull out specific pages, images, hyperlinks, or metadata from a PDF.</p>
+        </div>
+        <div class="card-action">
+            Extract Pages <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+
+    <!-- Rearrange Card -->
+    <div class="tool-card" onclick="location.href='/rearrange'">
+        <div class="card-icon-wrapper">
+            <i class="fa-solid fa-arrow-down-up-lock"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">Rearrange Pages</h3>
+            <p class="card-desc">Reorder, duplicate, copy/paste, and reverse PDF pages visually.</p>
+        </div>
+        <div class="card-action">
+            Reorder Pages <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+    
+    <!-- Images to PDF Card -->
+    <div class="tool-card" onclick="location.href='/image_to_pdf'">
+        <div class="card-icon-wrapper">
+            <i class="fa-solid fa-images"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">Images to PDF</h3>
+            <p class="card-desc">Convert png, jpg, webp, and tiff images to PDF with margins.</p>
+        </div>
+        <div class="card-action">
+            Convert Images <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+
+    <!-- PDF to Images Card -->
+    <div class="tool-card" onclick="location.href='/pdf_to_image'">
+        <div class="card-icon-wrapper">
+            <i class="fa-solid fa-image"></i>
+        </div>
+        <div class="card-info">
+            <h3 class="card-title">PDF to Images</h3>
+            <p class="card-desc">Export PDF pages as images inside a ZIP archive.</p>
+        </div>
+        <div class="card-action">
+            Convert PDF <i class="fa-solid fa-arrow-right"></i>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================================
+     PREMIUM FILE MANAGER SECTION
+     ======================================================================== -->
+<div class="file-manager">
+    <div class="fm-header">
+        <h2 class="fm-title">
+            <i class="fa-solid fa-folder-open"></i> File Manager
+        </h2>
+        <div class="fm-controls">
+            <!-- Search bar -->
+            <div class="fm-search-wrapper">
+                <i class="fa-solid fa-magnifying-glass fm-search-icon"></i>
+                <input type="text" class="fm-search-input" id="fmSearch" placeholder="Search files...">
+            </div>
+            
+            <!-- Sort dropdown -->
+            <select class="fm-select" id="fmSort" onchange="onFmSortChange()">
+                <option value="date_desc">Date Uploaded (Newest)</option>
+                <option value="date_asc">Date Uploaded (Oldest)</option>
+                <option value="name_asc">Name (A to Z)</option>
+                <option value="name_desc">Name (Z to A)</option>
+                <option value="size_desc">Size (Largest)</option>
+                <option value="size_asc">Size (Smallest)</option>
+            </select>
+            
+            <!-- Grid/List toggle -->
+            <div class="fm-view-toggle">
+                <button class="fm-toggle-btn active" id="fmViewGrid" onclick="toggleFmLayout('grid')" title="Grid View">
+                    <i class="fa-solid fa-border-all"></i>
+                </button>
+                <button class="fm-toggle-btn" id="fmViewList" onclick="toggleFmLayout('list')" title="List View">
+                    <i class="fa-solid fa-list"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Files container -->
+    <div class="files-grid" id="fmFilesContainer">
+        <!-- Rendered dynamically via file_manager.js -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="fmEmptyState" style="display: none; padding: 40px 0;">
+        <i class="fa-solid fa-folder-open" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 8px;"></i>
+        <p style="color: var(--text-secondary); font-weight: 600;">No files found</p>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Upload files in any of the operations above to manage them here.</p>
+    </div>
+</div>
+
+<!-- ========================================================================
+     DETAILS DRAWER SLIDE-OUT PANEL
+     ======================================================================== -->
+<div class="details-drawer" id="detailsDrawer">
+    <div class="drawer-header">
+        <h3 class="drawer-title">File Details</h3>
+        <button class="drawer-close" onclick="closeDetailsDrawer()">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawerBody">
+        <!-- Loaded dynamically -->
+    </div>
+</div>
+
+<!-- ========================================================================
+     MODAL: RENAME FILE
+     ======================================================================== -->
+<div class="modal-overlay" id="renameModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3 class="modal-title">Rename File</h3>
+            <button class="drawer-close" onclick="closeRenameModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <label class="form-label" for="renameInput">New Name</label>
+            <input type="text" class="form-control" id="renameInput" placeholder="Enter file name">
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeRenameModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="submitRename()">Rename</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/file_manager.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        initFileManager();
+    });
+</script>
+{% endblock %}

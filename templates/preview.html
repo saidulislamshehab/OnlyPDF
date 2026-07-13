@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}PDF Previewer - PDF Toolkit{% endblock %}
+
+{% block header_title %}PDF Previewer{% endblock %}
+
+{% block content %}
+<!-- Upload Area -->
+<div class="uploader-wrapper" id="uploaderWrapper">
+    <div class="dropzone" id="dropzone">
+        <div class="dropzone-content">
+            <i class="fa-solid fa-eye upload-animated-icon"></i>
+            <h3 class="dropzone-title">Drag & drop your PDF file here</h3>
+            <p class="dropzone-subtitle">or click to browse from your device (PDF file only)</p>
+            <input type="file" class="file-input" id="fileInput" accept=".pdf">
+        </div>
+    </div>
+    
+    <div class="upload-queue" id="uploadQueue" style="display: none;">
+        <!-- Upload item details -->
+    </div>
+</div>
+
+<!-- Interactive Previewer Split Screen -->
+<div class="preview-layout" id="previewLayout" style="display: none;">
+    <!-- Left Sidebar: Thumbnail Strip -->
+    <aside class="preview-sidebar">
+        <span class="preview-sidebar-title">Pages</span>
+        <div class="preview-thumbnails" id="previewThumbnailsStrip">
+            <!-- Dynamically populated thumbnails -->
+        </div>
+    </aside>
+    
+    <!-- Right Viewport: Main Page Canvas -->
+    <div class="preview-viewport" id="previewViewport">
+        <!-- Viewport Toolbar -->
+        <div class="viewport-toolbar">
+            <div class="toolbar-controls">
+                <button class="toolbar-btn" id="prevPageBtn" title="Previous Page">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span class="page-indicator">
+                    Page <span id="currentPageNum">1</span> / <span id="totalPagesNum">1</span>
+                </span>
+                <button class="toolbar-btn" id="nextPageBtn" title="Next Page">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="toolbar-controls">
+                <button class="toolbar-btn" id="zoomOutBtn" title="Zoom Out">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
+                <button class="toolbar-btn" id="zoomResetBtn" title="Reset Zoom">
+                    <span id="zoomPercent">100%</span>
+                </button>
+                <button class="toolbar-btn" id="zoomInBtn" title="Zoom In">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+            </div>
+
+            <div class="toolbar-controls">
+                <div style="font-size: 0.8rem; color: var(--text-secondary); text-align: right; line-height: 1.2; margin-right: 12px;" id="metadataLabel">
+                    <div id="metaFileName" style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px;">-</div>
+                    <div id="metaFileSize" style="color: var(--text-muted);">-</div>
+                </div>
+                <button class="toolbar-btn" id="fullscreenBtn" title="Toggle Fullscreen">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+                <button class="toolbar-btn" onclick="resetPage()" title="Close File" style="color: var(--danger)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Viewport Canvas Container -->
+        <div class="viewport-canvas-container" id="canvasContainer">
+            <div class="canvas-wrapper" id="canvasWrapper">
+                <img src="" class="viewport-canvas" id="viewportCanvas" alt="PDF Page Render">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/preview.js') }}"></script>
+{% endblock %}

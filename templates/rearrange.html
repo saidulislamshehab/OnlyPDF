@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Rearrange Pages - PDF Toolkit{% endblock %}
+
+{% block header_title %}Rearrange Pages{% endblock %}
+
+{% block content %}
+<div class="uploader-wrapper">
+    <div class="dropzone" id="dropzone">
+        <div class="dropzone-content">
+            <i class="fa-solid fa-arrow-down-up-lock upload-animated-icon"></i>
+            <h3 class="dropzone-title">Drag & drop your PDF file here</h3>
+            <p class="dropzone-subtitle">or click to browse from your device (PDF file only)</p>
+            <input type="file" class="file-input" id="fileInput" accept=".pdf">
+        </div>
+    </div>
+    
+    <div class="upload-queue" id="uploadQueue" style="display: none;">
+        <!-- Upload item details -->
+    </div>
+</div>
+
+<div class="options-wrapper" id="rearrangeOptions" style="display: none;">
+    <div class="options-title">Rearrange Pages</div>
+    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+        <i class="fa-solid fa-info-circle"></i> Drag and drop the page cards below to rearrange them in your desired sequence.
+    </p>
+
+    <!-- Page thumbnails grid -->
+    <div class="thumbnail-grid" id="pagesGrid">
+        <!-- Draggable page thumbnails go here -->
+    </div>
+    
+    <div class="actions-row" style="margin-top: 32px;">
+        <button class="btn btn-secondary" onclick="resetPage()">Reset</button>
+        <button class="btn btn-primary" id="rearrangeBtn">
+            <i class="fa-solid fa-arrow-down-up-lock"></i> Save Reordered PDF
+        </button>
+    </div>
+</div>
+
+<!-- Results Area -->
+<div class="results-wrapper" id="resultsArea" style="display: none;">
+    <div class="success-badge">
+        <i class="fa-solid fa-check"></i>
+    </div>
+    <h2>PDF Reordered Successfully!</h2>
+    <p class="results-desc" id="resultsDesc"></p>
+    <div class="actions-row">
+        <a href="#" class="btn btn-primary" id="downloadBtn">
+            <i class="fa-solid fa-download"></i> Download Rearranged PDF
+        </a>
+        <button class="btn btn-secondary" onclick="resetPage()">Rearrange Another</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rearrange.js') }}"></script>
+{% endblock %}

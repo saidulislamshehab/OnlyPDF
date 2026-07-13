@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Security - PDF Toolkit{% endblock %}
+
+{% block header_title %}PDF Security{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+    <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+        <h2 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">Protect & Unlock PDF</h2>
+        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 4px;">Add password encryption, set usage restrictions, or decrypt protected PDF documents completely locally.</p>
+    </div>
+
+    <!-- Target File Selector -->
+    <div class="form-section">
+        <label class="form-label" for="securityFileSelect">Select PDF File</label>
+        <div style="display: flex; gap: 12px; align-items: center; width: 100%;">
+            <select class="form-control" id="securityFileSelect" style="flex: 1;" onchange="onFileSelected()">
+                <option value="">-- Choose an uploaded file --</option>
+            </select>
+            <span style="color: var(--text-muted); font-size: 0.875rem;">or</span>
+            <button class="btn btn-secondary" onclick="document.getElementById('securityUploadInput').click()">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload New
+            </button>
+            <input type="file" id="securityUploadInput" accept=".pdf" style="display: none;" onchange="handleNewUpload(this)">
+        </div>
+    </div>
+
+    <!-- Security Panels (Protect vs Unlock) -->
+    <div id="securityWorkspace" style="display: none; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <!-- Left Panel: Encrypt/Lock -->
+        <div class="security-card" id="encryptPanel" style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-lock" style="color: var(--accent-color);"></i> Encrypt & Restrict
+            </h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <label class="form-label" for="userPassword">Document Open Password</label>
+                    <input type="password" class="form-control" id="userPassword" placeholder="Required to open the PDF">
+                </div>
+                
+                <div>
+                    <label class="form-label" for="ownerPassword">Owner / Permissions Password (Optional)</label>
+                    <input type="password" class="form-control" id="ownerPassword" placeholder="Required to change permissions">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+                    <label class="form-label">Permissions</label>
+                    
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer;">
+                        <input type="checkbox" id="allowPrinting" checked> Allow printing
+                    </label>
+                    
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer;">
+                        <input type="checkbox" id="allowCopying" checked> Allow copying text & images
+                    </label>
+                    
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer;">
+                        <input type="checkbox" id="allowEditing" checked> Allow modifying pages & annotations
+                    </label>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="encryptFile()" style="margin-top: 8px; width: 100%;">
+                <i class="fa-solid fa-file-shield"></i> Apply Encryption
+            </button>
+        </div>
+
+        <!-- Right Panel: Decrypt/Unlock -->
+        <div class="security-card" id="decryptPanel" style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-lock-open" style="color: var(--accent-color);"></i> Decrypt & Unlock
+            </h3>
+            
+            <div id="decryptNotNeeded" style="display: block; text-align: center; padding: 20px 0;">
+                <i class="fa-solid fa-circle-check" style="font-size: 3rem; color: var(--success); margin-bottom: 12px;"></i>
+                <p style="font-size: 0.9rem; color: var(--text-primary); font-weight: 600;">File is not password protected</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">This PDF is already open. You can add encryption using the left panel.</p>
+            </div>
+
+            <div id="decryptRequired" style="display: none; flex-direction: column; gap: 12px;">
+                <div style="background: var(--danger-light); border: 1px solid var(--danger); border-radius: var(--border-radius-sm); padding: 12px; font-size: 0.8rem; color: var(--danger);">
+                    <i class="fa-solid fa-triangle-exclamation"></i> This PDF is password-protected. Input the password to remove encryption.
+                </div>
+                
+                <div>
+                    <label class="form-label" for="decryptPassword">Password</label>
+                    <input type="password" class="form-control" id="decryptPassword" placeholder="Input password">
+                </div>
+                
+                <button class="btn btn-primary action-danger" onclick="decryptFile()" style="margin-top: 8px; width: 100%;">
+                    <i class="fa-solid fa-unlock"></i> Remove Password Protection
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="securityEmptyState" style="padding: 40px 0;">
+        <i class="fa-solid fa-shield" style="font-size: 3.5rem; color: var(--text-muted); margin-bottom: 12px;"></i>
+        <p style="color: var(--text-secondary); font-weight: 600;">No document selected</p>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Choose an uploaded PDF file above to configure security or remove passwords.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/security.js') }}"></script>
+{% endblock %}

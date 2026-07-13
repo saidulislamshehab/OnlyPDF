@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Pages - PDF Toolkit{% endblock %}
+
+{% block header_title %}Delete Pages{% endblock %}
+
+{% block content %}
+<div class="uploader-wrapper">
+    <div class="dropzone" id="dropzone">
+        <div class="dropzone-content">
+            <i class="fa-solid fa-trash-can upload-animated-icon"></i>
+            <h3 class="dropzone-title">Drag & drop your PDF file here</h3>
+            <p class="dropzone-subtitle">or click to browse from your device (PDF file only)</p>
+            <input type="file" class="file-input" id="fileInput" accept=".pdf">
+        </div>
+    </div>
+    
+    <div class="upload-queue" id="uploadQueue" style="display: none;">
+        <!-- Upload item details -->
+    </div>
+</div>
+
+<div class="options-wrapper" id="deleteOptions" style="display: none;">
+    <div class="options-title">Delete Configurations</div>
+    
+    <div class="form-group" style="margin-bottom: 24px;">
+        <label class="form-label" for="deleteInput">Pages to Delete</label>
+        <input type="text" class="form-input" id="deleteInput" placeholder="e.g. 1-2, 4, 7-9">
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+            Specify page numbers/ranges to delete, OR click individual thumbnails in the grid below to mark them for deletion.
+        </p>
+    </div>
+
+    <!-- Visual Page Grid -->
+    <div class="form-label" style="margin-bottom: 12px;">Visual Page Inspector (Checked items will be deleted)</div>
+    <div class="thumbnail-grid" id="pagesGrid">
+        <!-- Generated thumbnails with delete indicators -->
+    </div>
+    
+    <div class="actions-row" style="margin-top: 32px;">
+        <button class="btn btn-secondary" onclick="resetPage()">Reset</button>
+        <button class="btn btn-danger" id="deleteBtn">
+            <i class="fa-solid fa-trash-can"></i> Delete Pages
+        </button>
+    </div>
+</div>
+
+<!-- Results Area -->
+<div class="results-wrapper" id="resultsArea" style="display: none;">
+    <div class="success-badge" style="background-color: var(--danger-light); color: var(--danger);">
+        <i class="fa-solid fa-trash-can"></i>
+    </div>
+    <h2>Pages Deleted Successfully!</h2>
+    <p class="results-desc" id="resultsDesc"></p>
+    
+    <div class="results-stats">
+        <div class="stat-item">
+            <span class="stat-val" id="statPagesDeleted">-</span>
+            <span class="stat-lbl">Pages Removed</span>
+        </div>
+        <div class="stat-item" style="border-left: 1px solid var(--border-color); padding-left: 32px;">
+            <span class="stat-val" id="statRemainingPages">-</span>
+            <span class="stat-lbl">Remaining Pages</span>
+        </div>
+    </div>
+
+    <div class="actions-row">
+        <a href="#" class="btn btn-primary" id="downloadBtn">
+            <i class="fa-solid fa-download"></i> Download Modified PDF
+        </a>
+        <button class="btn btn-secondary" onclick="resetPage()">Modify Another</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/delete.js') }}"></script>
+{% endblock %}

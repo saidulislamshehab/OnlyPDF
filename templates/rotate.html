@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Rotate PDF - PDF Toolkit{% endblock %}
+
+{% block header_title %}Rotate PDF{% endblock %}
+
+{% block content %}
+<div class="uploader-wrapper">
+    <div class="dropzone" id="dropzone">
+        <div class="dropzone-content">
+            <i class="fa-solid fa-rotate upload-animated-icon"></i>
+            <h3 class="dropzone-title">Drag & drop your PDF file here</h3>
+            <p class="dropzone-subtitle">or click to browse from your device (PDF file only)</p>
+            <input type="file" class="file-input" id="fileInput" accept=".pdf">
+        </div>
+    </div>
+    
+    <div class="upload-queue" id="uploadQueue" style="display: none;">
+        <!-- Upload item details -->
+    </div>
+</div>
+
+<div class="options-wrapper" id="rotateOptions" style="display: none;">
+    <div class="options-title">Rotation Options</div>
+    
+    <div class="options-grid" style="margin-bottom: 24px;">
+        <div class="form-group">
+            <label class="form-label">Rotation Angle</label>
+            <div style="display: flex; gap: 12px;">
+                <label class="btn btn-secondary" style="flex: 1; gap: 4px; cursor: pointer;">
+                    <input type="radio" name="rotateDegree" value="90" checked style="margin-right: 4px;"> 90° Clockwise
+                </label>
+                <label class="btn btn-secondary" style="flex: 1; gap: 4px; cursor: pointer;">
+                    <input type="radio" name="rotateDegree" value="180" style="margin-right: 4px;"> 180°
+                </label>
+                <label class="btn btn-secondary" style="flex: 1; gap: 4px; cursor: pointer;">
+                    <input type="radio" name="rotateDegree" value="270" style="margin-right: 4px;"> 270° Clockwise
+                </label>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Apply To</label>
+            <select class="form-select" id="applyScope">
+                <option value="all">All Pages</option>
+                <option value="selected">Selected Pages Only</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Visual Page Grid -->
+    <div class="form-label" style="margin-bottom: 12px;">Select pages to rotate below (or rotate individual pages directly)</div>
+    <div class="thumbnail-grid" id="pagesGrid">
+        <!-- Generated thumbnails with checkboxes and rotate overlays -->
+    </div>
+    
+    <div class="actions-row" style="margin-top: 32px;">
+        <button class="btn btn-secondary" onclick="resetPage()">Reset</button>
+        <button class="btn btn-primary" id="rotateBtn">
+            <i class="fa-solid fa-rotate"></i> Apply Rotation & Save
+        </button>
+    </div>
+</div>
+
+<!-- Results Area -->
+<div class="results-wrapper" id="resultsArea" style="display: none;">
+    <div class="success-badge">
+        <i class="fa-solid fa-check"></i>
+    </div>
+    <h2>PDF Rotated Successfully!</h2>
+    <p class="results-desc" id="resultsDesc"></p>
+    <div class="actions-row">
+        <a href="#" class="btn btn-primary" id="downloadBtn">
+            <i class="fa-solid fa-download"></i> Download Rotated PDF
+        </a>
+        <button class="btn btn-secondary" onclick="resetPage()">Rotate Another</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rotate.js') }}"></script>
+{% endblock %}

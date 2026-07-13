@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PDF Toolkit - Premium PDF Utilities{% endblock %}</title>
+    
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    
+    <!-- Inline JS to avoid Light/Dark/Accent Mode Flash (FOUC) -->
+    <script>
+        const getPreferredTheme = () => {
+            const stored = localStorage.getItem('theme');
+            if (stored) return stored;
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        };
+        const getPreferredAccent = () => {
+            return localStorage.getItem('accent') || 'blue';
+        };
+        document.documentElement.setAttribute('data-theme', getPreferredTheme());
+        document.documentElement.setAttribute('data-accent', getPreferredAccent());
+    </script>
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="brand-logo">
+                    <i class="fa-solid fa-file-pdf logo-icon" style="color: var(--accent-color);"></i>
+                    <span>PDF Toolkit</span>
+                </a>
+                <button class="mobile-close-btn" id="mobileCloseBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Operations</div>
+                <ul class="nav-links">
+                    <li>
+                        <a href="/edit" class="{% if request.path == '/edit' %}active{% endif %}">
+                            <i class="fa-solid fa-pen-nib nav-icon"></i> Edit PDF
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/merge" class="{% if request.path == '/merge' %}active{% endif %}">
+                            <i class="fa-solid fa-object-group nav-icon"></i> Merge PDF
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/split" class="{% if request.path == '/split' %}active{% endif %}">
+                            <i class="fa-solid fa-scissors nav-icon"></i> Split PDF
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/compress" class="{% if request.path == '/compress' %}active{% endif %}">
+                            <i class="fa-solid fa-file-contract nav-icon"></i> Compress PDF
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/rotate" class="{% if request.path == '/rotate' %}active{% endif %}">
+                            <i class="fa-solid fa-rotate nav-icon"></i> Rotate PDF
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/delete" class="{% if request.path == '/delete' %}active{% endif %}">
+                            <i class="fa-solid fa-trash-can nav-icon"></i> Delete Pages
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/extract" class="{% if request.path == '/extract' %}active{% endif %}">
+                            <i class="fa-solid fa-file-export nav-icon"></i> Extract Pages
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/rearrange" class="{% if request.path == '/rearrange' %}active{% endif %}">
+                            <i class="fa-solid fa-arrow-down-up-lock nav-icon"></i> Rearrange Pages
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="nav-section-title">Converters</div>
+                <ul class="nav-links">
+                    <li>
+                        <a href="/image_to_pdf" class="{% if request.path == '/image_to_pdf' %}active{% endif %}">
+                            <i class="fa-solid fa-images nav-icon"></i> Images to PDF
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/pdf_to_image" class="{% if request.path == '/pdf_to_image' %}active{% endif %}">
+                            <i class="fa-solid fa-image nav-icon"></i> PDF to Images
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="nav-section-title">Advanced</div>
+                <ul class="nav-links">
+                    <li>
+                        <a href="/security" class="{% if request.path == '/security' %}active{% endif %}">
+                            <i class="fa-solid fa-shield-halved nav-icon"></i> PDF Security
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/ocr" class="{% if request.path == '/ocr' %}active{% endif %}">
+                            <i class="fa-solid fa-expand nav-icon"></i> OCR Scanner
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/metadata" class="{% if request.path == '/metadata' %}active{% endif %}">
+                            <i class="fa-solid fa-circle-info nav-icon"></i> PDF Metadata
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-section-title">Viewer</div>
+                <ul class="nav-links">
+                    <li>
+                        <a href="/preview" class="{% if request.path == '/preview' %}active{% endif %}">
+                            <i class="fa-solid fa-eye nav-icon"></i> PDF Previewer
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="/settings" class="settings-nav-btn {% if request.path == '/settings' %}active{% endif %}" title="Settings">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header/Navbar -->
+            <header class="app-header">
+                <button class="mobile-toggle-btn" id="mobileToggleBtn">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+                <div class="header-title">
+                    {% block header_title %}Dashboard{% endblock %}
+                </div>
+                <div class="header-actions">
+                    <span class="system-time" id="systemTime"></span>
+                </div>
+            </header>
+            
+            <!-- Page Contents -->
+            <div class="page-content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    <!-- Global Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+    
+    <!-- Core JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - PDF Toolkit{% endblock %}
+
+{% block header_title %}Settings{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+    <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+        <h2 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">Application Settings</h2>
+        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 4px;">Customize your PDF Toolkit preferences and themes.</p>
+    </div>
+
+    <!-- Theme & Appearance -->
+    <div class="settings-section">
+        <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-palette" style="color: var(--accent-color)"></i> Appearance
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+            <div>
+                <label class="form-label">Theme Mode</label>
+                <select class="form-control" id="settingsTheme">
+                    <option value="light">Light Mode</option>
+                    <option value="dark">Dark Mode</option>
+                    <option value="auto">System Default</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="form-label">Accent Theme Color</label>
+                <div class="accent-picker">
+                    <div class="accent-color-option" data-color="blue" style="background: #3b82f6;" title="Blue"></div>
+                    <div class="accent-color-option" data-color="purple" style="background: #8b5cf6;" title="Purple"></div>
+                    <div class="accent-color-option" data-color="emerald" style="background: #10b981;" title="Emerald"></div>
+                    <div class="accent-color-option" data-color="amber" style="background: #f59e0b;" title="Amber"></div>
+                    <div class="accent-color-option" data-color="slate" style="background: #64748b;" title="Slate"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 0;">
+
+    <!-- Default Configs -->
+    <div class="settings-section">
+        <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-sliders" style="color: var(--accent-color)"></i> Operations Default Config
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+            <div>
+                <label class="form-label">Default Page Size</label>
+                <select class="form-control" id="settingsPageSize">
+                    <option value="A4">A4 (Standard)</option>
+                    <option value="Letter">Letter</option>
+                    <option value="Legal">Legal</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="form-label">Default PDF to Image DPI</label>
+                <select class="form-control" id="settingsDpi">
+                    <option value="100">100 DPI (Fast)</option>
+                    <option value="150">150 DPI (Standard)</option>
+                    <option value="300">300 DPI (High Res)</option>
+                    <option value="600">600 DPI (Print Quality)</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="form-label">Default Compression Level</label>
+                <select class="form-control" id="settingsCompression">
+                    <option value="low">Low (Lossless optimization)</option>
+                    <option value="medium">Medium (Standard compression)</option>
+                    <option value="high">High (Maximum size reduction)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 0;">
+
+    <!-- Cache Management -->
+    <div class="settings-section">
+        <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-server" style="color: var(--accent-color)"></i> Storage & Cache
+        </h3>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--input-bg); padding: 16px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md);">
+            <div>
+                <h4 style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary);">Clear Cache</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Deletes stored file references and activity history from browser's local cache.</p>
+            </div>
+            <button class="btn btn-secondary action-danger" onclick="clearLocalCache()" style="padding: 10px 20px;">
+                <i class="fa-solid fa-trash-can"></i> Clear Local Cache
+            </button>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: 10px;">
+        <button class="btn btn-secondary" onclick="location.href='/'">Cancel</button>
+        <button class="btn btn-primary" onclick="saveSettings()">Save Preferences</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

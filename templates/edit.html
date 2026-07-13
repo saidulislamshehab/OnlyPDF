@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}Edit PDF - PDF Toolkit{% endblock %}
+
+{% block header_title %}Edit PDF{% endblock %}
+
+{% block content %}
+<div id="editorFileSelectorSection" class="card" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+    <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+        <h2 style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; color: var(--text-primary);">Open PDF in Editor</h2>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Choose an uploaded file to begin drawing, adding annotations, text overlays, signatures, or global watermarks.</p>
+    </div>
+    
+    <div class="form-section">
+        <label class="form-label" for="editFileSelect">Select PDF File</label>
+        <div style="display: flex; gap: 12px; align-items: center; width: 100%;">
+            <select class="form-control" id="editFileSelect" style="flex: 1;" onchange="onFileSelected()">
+                <option value="">-- Choose an uploaded file --</option>
+            </select>
+            <span style="color: var(--text-muted); font-size: 0.875rem;">or</span>
+            <button class="btn btn-secondary" onclick="document.getElementById('editUploadInput').click()">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload New
+            </button>
+            <input type="file" id="editUploadInput" accept=".pdf" style="display: none;" onchange="handleNewUpload(this)">
+        </div>
+    </div>
+</div>
+
+<!-- Advanced Editor Workspace layout (hidden by default) -->
+<div id="editorContainer" class="editor-layout" style="display: none;">
+    
+    <!-- Left Sidebar: Thumbnail Strip -->
+    <div class="editor-sidebar" id="editorSidebar">
+        <!-- Dynamically populated page thumbnails -->
+    </div>
+    
+    <!-- Middle Workspace: Page Renderer & Canvas Overlays -->
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="editor-canvas-workspace" id="canvasWorkspace">
+            <div class="editor-canvas-container" id="canvasContainer">
+                <img src="" alt="PDF Page Image" class="editor-page-image" id="editorPageImage">
+                <canvas class="editor-overlay-canvas" id="editorOverlayCanvas"></canvas>
+            </div>
+        </div>
+        
+        <!-- Canvas navigation and page count -->
+        <div style="display: flex; justify-content: center; align-items: center; gap: 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: 8px 16px;">
+            <button class="btn btn-secondary" id="editorPrevPageBtn" onclick="prevPage()" style="padding: 6px 12px;">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span id="editorPageNumDisplay" style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary);">Page 1 of 1</span>
+            <button class="btn btn-secondary" id="editorNextPageBtn" onclick="nextPage()" style="padding: 6px 12px;">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <span style="border-left: 1px solid var(--border-color); height: 20px; margin: 0 8px;"></span>
+            <button class="btn btn-secondary" id="editorZoomOutBtn" onclick="changeZoom(-0.1)" title="Zoom Out" style="padding: 6px 12px;"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+            <span id="editorZoomDisplay" style="font-size: 0.85rem; color: var(--text-secondary); width: 45px; text-align: center;">100%</span>
+            <button class="btn btn-secondary" id="editorZoomInBtn" onclick="changeZoom(0.1)" title="Zoom In" style="padding: 6px 12px;"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+        </div>
+    </div>
+    
+    <!-- Right Panel: Annotation Tools & Global Overlay Options -->
+    <div class="editor-toolbar" id="editorToolbar">
+        
+        <!-- Undo / Redo controls -->
+        <div style="display: flex; gap: 8px; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary" id="undoBtn" onclick="undo()" title="Undo" style="padding: 8px 12px;" disabled>
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button class="btn btn-secondary" id="redoBtn" onclick="redo()" title="Redo" style="padding: 8px 12px;" disabled>
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+            <button class="btn btn-primary" onclick="saveEdits()" style="padding: 8px 16px;">
+                <i class="fa-solid fa-file-export"></i> Save PDF
+            </button>
+        </div>
+        
+        <!-- Active Tool Section -->
+        <div class="editor-tool-section">
+            <div class="editor-tool-title">Annotation Tools</div>
+            <div class="editor-tool-grid">
+                <button class="editor-tool-btn active" id="tool-select" onclick="setActiveTool('select')" title="Pointer / Select Tool">
+                    <i class="fa-solid fa-arrow-pointer"></i> Select
+                </button>
+                <button class="editor-tool-btn" id="tool-text" onclick="setActiveTool('text')" title="Add Text Overlay">
+                    <i class="fa-solid fa-font"></i> Text
+                </button>
+                <button class="editor-tool-btn" id="tool-drawing" onclick="setActiveTool('drawing')" title="Pencil / Draw Tool">
+                    <i class="fa-solid fa-pencil"></i> Draw
+                </button>
+                <button class="editor-tool-btn" id="tool-rect" onclick="setActiveTool('rect')" title="Draw Rectangle">
+                    <i class="fa-solid fa-vector-square"></i> Square
+                </button>
+                <button class="editor-tool-btn" id="tool-circle" onclick="setActiveTool('circle')" title="Draw Circle">
+                    <i class="fa-regular fa-circle"></i> Circle
+                </button>
+                <button class="editor-tool-btn" id="tool-arrow" onclick="setActiveTool('arrow')" title="Draw Arrow">
+                    <i class="fa-solid fa-arrow-right"></i> Arrow
+                </button>
+                <button class="editor-tool-btn" id="tool-highlight" onclick="setActiveTool('highlight')" title="Highlight Text">
+                    <i class="fa-solid fa-highlighter"></i> Highlight
+                </button>
+                <button class="editor-tool-btn" id="tool-sticky" onclick="setActiveTool('sticky')" title="Add Sticky Note">
+                    <i class="fa-solid fa-note-sticky"></i> Comment
+                </button>
+                <button class="editor-tool-btn" id="tool-signature" onclick="setActiveTool('signature')" title="Sign PDF">
+                    <i class="fa-solid fa-signature"></i> Sign
+                </button>
+            </div>
+        </div>
+
+        <!-- Tool Properties -->
+        <div class="editor-tool-section" id="toolPropertiesPanel">
+            <div class="editor-tool-title">Tool Options</div>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Color -->
+                <div id="propColorRow">
+                    <label class="form-label">Color</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="color" id="toolColor" value="#000000" style="padding:0; width: 32px; height: 32px; border-radius: 4px; border:1px solid var(--border-color); cursor:pointer;">
+                        <input type="text" id="toolColorHex" value="#000000" class="form-control" style="flex:1; padding: 6px 8px; font-size: 0.8rem;">
+                    </div>
+                </div>
+                
+                <!-- Thickness -->
+                <div id="propThicknessRow">
+                    <label class="form-label" for="toolThickness">Thickness: <span id="valThickness">2</span>px</label>
+                    <input type="range" id="toolThickness" min="1" max="15" value="2" style="width: 100%;">
+                </div>
+                
+                <!-- Font Size -->
+                <div id="propFontSizeRow" style="display: none;">
+                    <label class="form-label" for="toolFontSize">Font Size: <span id="valFontSize">14</span>pt</label>
+                    <input type="range" id="toolFontSize" min="8" max="48" value="14" style="width: 100%;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Watermarks/Headers/Footers -->
+        <div class="editor-tool-section">
+            <div class="editor-tool-title">Global Overlays</div>
+            
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div>
+                    <label class="form-label" for="globalWatermark">Diagonal Watermark</label>
+                    <input type="text" class="form-control" id="globalWatermark" placeholder="Watermark Text" style="padding: 6px 8px; font-size: 0.8rem;">
+                </div>
+                
+                <div>
+                    <label class="form-label" for="globalHeader">Header Text</label>
+                    <input type="text" class="form-control" id="globalHeader" placeholder="Top Margin Header" style="padding: 6px 8px; font-size: 0.8rem;">
+                </div>
+                
+                <div>
+                    <label class="form-label" for="globalFooter">Footer Text</label>
+                    <input type="text" class="form-control" id="globalFooter" placeholder="Bottom Margin Footer" style="padding: 6px 8px; font-size: 0.8rem;">
+                </div>
+                
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); cursor: pointer; margin-top: 4px;">
+                    <input type="checkbox" id="globalPageNumbers"> Add page numbers
+                </label>
+                
+                <div id="pageNumberSettings" style="display: none; flex-direction: column; gap: 4px;">
+                    <label class="form-label" for="pnLocation" style="font-size: 0.75rem;">Page Number Location</label>
+                    <select class="form-control" id="pnLocation" style="padding: 4px 8px; font-size: 0.75rem;">
+                        <option value="bottom_center">Bottom Center</option>
+                        <option value="bottom_left">Bottom Left</option>
+                        <option value="bottom_right">Bottom Right</option>
+                        <option value="top_center">Top Center</option>
+                        <option value="top_left">Top Left</option>
+                        <option value="top_right">Top Right</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<!-- Modal: Draw Signature -->
+<div class="modal-overlay" id="sigModal">
+    <div class="modal-container" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3 class="modal-title">Sign Document</h3>
+            <button class="drawer-close" onclick="closeSigModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Draw your signature in the box below using your mouse or touchscreen.</p>
+            <div class="sig-canvas-container">
+                <canvas id="signatureCanvas" width="450" height="200"></canvas>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="clearSignatureCanvas()">Clear</button>
+            <button class="btn btn-primary" onclick="saveSignatureAndPlace()">Apply Signature</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/edit.js') }}"></script>
+{% endblock %}

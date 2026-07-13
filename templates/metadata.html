@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}PDF Metadata - PDF Toolkit{% endblock %}
+
+{% block header_title %}PDF Metadata{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+    <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+        <h2 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">View & Edit PDF Properties</h2>
+        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 4px;">Inspect PDF structure, fonts, and change document metadata (Title, Author, Subject, Keywords).</p>
+    </div>
+
+    <!-- Target File Selector -->
+    <div class="form-section">
+        <label class="form-label" for="metaFileSelect">Select PDF File</label>
+        <div style="display: flex; gap: 12px; align-items: center; width: 100%;">
+            <select class="form-control" id="metaFileSelect" style="flex: 1;">
+                <option value="">-- Choose an uploaded file --</option>
+            </select>
+            <span style="color: var(--text-muted); font-size: 0.875rem;">or</span>
+            <button class="btn btn-secondary" onclick="document.getElementById('metaUploadInput').click()">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload New
+            </button>
+            <input type="file" id="metaUploadInput" accept=".pdf" style="display: none;" onchange="handleNewUpload(this)">
+        </div>
+    </div>
+
+    <!-- Metadata Details & Edit Panel -->
+    <div id="metadataWorkspace" style="display: none; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <!-- Left Column: Read Only Properties -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                <i class="fa-solid fa-circle-info" style="color: var(--accent-color);"></i> Document Properties
+            </h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px; background: var(--input-bg); padding: 16px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md);">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">PDF Version:</span>
+                    <span id="propVersion" style="color: var(--text-primary);">1.4</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Page Count:</span>
+                    <span id="propPages" style="color: var(--text-primary);">0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Encryption:</span>
+                    <span id="propEncryption" style="color: var(--text-primary);">None</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Images Inside:</span>
+                    <span id="propImages" style="color: var(--text-primary);">0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Created At:</span>
+                    <span id="propCreated" style="color: var(--text-primary); font-size: 0.75rem;">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Modified At:</span>
+                    <span id="propModified" style="color: var(--text-primary); font-size: 0.75rem;">-</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">
+                    <span style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;">Fonts Used:</span>
+                    <div id="propFonts" style="font-family: monospace; font-size: 0.75rem; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: 8px; max-height: 80px; overflow-y: auto;">
+                        None
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Editable Metadata Fields -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                <i class="fa-solid fa-pen-to-square" style="color: var(--accent-color);"></i> Edit Metadata
+            </h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <label class="form-label" for="editTitle">Document Title</label>
+                    <input type="text" class="form-control" id="editTitle" placeholder="Title">
+                </div>
+                
+                <div>
+                    <label class="form-label" for="editAuthor">Author</label>
+                    <input type="text" class="form-control" id="editAuthor" placeholder="Author name">
+                </div>
+                
+                <div>
+                    <label class="form-label" for="editSubject">Subject</label>
+                    <input type="text" class="form-control" id="editSubject" placeholder="Brief subject description">
+                </div>
+                
+                <div>
+                    <label class="form-label" for="editKeywords">Keywords</label>
+                    <input type="text" class="form-control" id="editKeywords" placeholder="Keywords, separated by semicolons">
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+                <button class="btn btn-primary" id="saveMetaBtn" onclick="saveMetadata()">
+                    <i class="fa-solid fa-cloud-arrow-down"></i> Save & Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="metaEmptyState" style="padding: 40px 0;">
+        <i class="fa-solid fa-file-excel" style="font-size: 3.5rem; color: var(--text-muted); margin-bottom: 12px;"></i>
+        <p style="color: var(--text-secondary); font-weight: 600;">No document selected</p>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Choose an uploaded PDF file above to view and edit its metadata.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/metadata.js') }}"></script>
+{% endblock %}
